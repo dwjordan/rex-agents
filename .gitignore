@@ -1,0 +1,8 @@
+node_modules/
+dist/
+logs/
+*.log
+com.dwjordan.rex-agents.sdPlugin/bin/
+com.dwjordan.rex-agents.sdPlugin/logs/
+.DS_Store
+.claude/

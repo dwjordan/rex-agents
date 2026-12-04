@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Waiting Agents</title>
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Theme">
+			<sdpi-select setting="theme" default="jarvis">
+				<option value="jarvis">JARVIS</option>
+				<option value="galaxy">Galaxy</option>
+				<option value="radar">Radar</option>
+				<option value="reactor">Reactor</option>
+				<option value="flux">Flux capacitor</option>
+				<option value="sid">SID meter</option>
+				<option value="classic">Classic</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Provider">
+			<sdpi-select setting="provider" default="all">
+				<option value="all">All agents</option>
+				<option value="claude">Claude</option>
+				<option value="codex">Codex</option>
+				<option value="cursor">Cursor</option>
+				<option value="any">Any program reporting status</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Session">
+			<sdpi-textfield setting="session" placeholder="Rex session name, blank for all"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Count finished">
+			<sdpi-checkbox setting="includeDone" default="true" label="Include agents that finished while unseen"></sdpi-checkbox>
+		</sdpi-item>
+		<sdpi-item label="Flash">
+			<sdpi-checkbox setting="flash" default="true" label="Flash while anything is waiting"></sdpi-checkbox>
+		</sdpi-item>
+		<sdpi-item label="Note">
+			<sdpi-description>
+				Red = blocked on a prompt or permission. Blue = finished while you weren't looking.
+				Press to show the agent that has waited longest in Rex; press again to cycle.
+			</sdpi-description>
+		</sdpi-item>
+	</body>
+</html>
