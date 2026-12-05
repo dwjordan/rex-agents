@@ -132,13 +132,19 @@ export class RexMonitor {
     }
 
     /**
-     * Select the agent's pane in its session, then have Rex.app show that session.
+     * Select the agent's pane in its session, then have Rex.app show that session
+     * and come to the front.
      * The `show` AppleScript command needs no Remote Control setting, but macOS asks
      * once for permission to let Stream Deck control Rex.
      */
     async focus(agent: RexAgent): Promise<void> {
         await this.rex(["focus", agent.key, "-s", agent.sessionId]);
-        const script = `tell application "Rex" to show (first session whose id ends with "/${agent.sessionId}")`;
+        // `show` switches Rex to the session but doesn't raise the app when another
+        // app is frontmost, despite its dictionary entry, so activate explicitly.
+        const script = `tell application "Rex"
+    show (first session whose id ends with "/${agent.sessionId}")
+    activate
+end tell`;
         await exec("/usr/bin/osascript", ["-e", script]);
         this.markSeen(agent);
     }

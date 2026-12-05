@@ -35,7 +35,7 @@ The plugin runs `lua/watch.lua` with `rex do --all`, one long-lived process that
 
 Rex keeps a `done` record until you type in that pane, even after you've looked at it. So the plugin tracks "seen" itself: a finished agent stops counting once you press the tile to jump to it, or once Rex.app is frontmost showing its session with its pane focused (checked over AppleScript every 2s while something finished is unseen). A later finish in the same pane counts again.
 
-Pressing runs `rex focus <pane>`, which makes the pane's tab active in its session, then AppleScript `show` brings Rex.app forward on that session. This doesn't need Rex's Remote Control setting.
+Pressing runs `rex focus <pane>`, which makes the pane's tab active in its session, then AppleScript `show` switches Rex.app to that session and `activate` brings it forward (`show` alone does not raise the app). This doesn't need Rex's Remote Control setting.
 
 Looks for `rex` in Rex's own install (`~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/…`), then `/opt/homebrew/bin`, `/usr/local/bin` and `~/.local/bin`, since Stream Deck doesn't pass your shell's `PATH`.
 
